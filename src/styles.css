@@ -1,178 +1,145 @@
+/* Cross Stitch Pattern Maker, Kalamkari palette (DESIGN.md; tokens come from ../kalamkari.css).
+   Square corners, flat surfaces, no gradients/glows. Class names unchanged. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Legacy names still referenced by inline styles in the components; mapped to Kalamkari tokens */
 :root {
-    --cream: #F5F0E8;
-    --linen: #E8E0D5;
-    --thread-red: #B85450;
-    --thread-blue: #4A6B8A;
-    --thread-gold: #C4A35A;
-    --thread-green: #5A7A5A;
-    --charcoal: #2D2A26;
-    --warm-gray: #8A8580;
+    --cream: var(--k-cotton);
+    --linen: var(--k-rule);
+    --thread-red: var(--k-madder);
+    --thread-blue: var(--k-indigo);
+    --thread-gold: var(--k-ochre);
+    --thread-green: var(--k-leaf);
+    --charcoal: var(--k-ink);
+    --warm-gray: var(--k-ink-3);
 }
 
 body {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    background: var(--cream);
+    font-family: var(--k-sans);
+    background: var(--k-cotton);
     min-height: 100vh;
-    color: var(--charcoal);
+    color: var(--k-ink-2);
     -webkit-text-size-adjust: 100%;
-    background-image:
-        repeating-linear-gradient(
-            0deg,
-            transparent,
-            transparent 20px,
-            rgba(0,0,0,0.02) 20px,
-            rgba(0,0,0,0.02) 21px
-        ),
-        repeating-linear-gradient(
-            90deg,
-            transparent,
-            transparent 20px,
-            rgba(0,0,0,0.02) 20px,
-            rgba(0,0,0,0.02) 21px
-        );
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .app-container {
-    max-width: 1400px;
+    flex: 1;
+    width: 100%;
+    max-width: var(--k-max);
     margin: 0 auto;
-    padding: 20px 10px;
+    padding: 20px 16px;
 }
 
 @media (min-width: 768px) {
     .app-container {
-        padding: 40px 20px;
+        padding: 32px var(--k-gutter);
     }
 }
 
 header {
-    text-align: center;
-    margin-bottom: 50px;
-    position: relative;
-}
-
-header::before,
-header::after {
-    content: '✕ ✕ ✕ ✕ ✕';
-    display: block;
-    letter-spacing: 12px;
-    color: var(--thread-red);
-    font-size: 10px;
-    opacity: 0.6;
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--k-ink);
 }
 
 h1 {
-    font-size: clamp(2rem, 6vw, 4rem);
-    font-weight: 400;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin: 20px 0;
-    background: linear-gradient(135deg, var(--thread-red), var(--thread-gold));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1.2;
+    font: 400 clamp(40px, 6vw, 76px)/1.02 var(--k-serif);
+    letter-spacing: -0.02em;
+    margin: 8px 0 12px;
+    color: var(--k-ink);
+}
+
+h1 em {
+    color: var(--k-accent);
 }
 
 .subtitle {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
-    color: var(--warm-gray);
-    letter-spacing: 0.3em;
+    font: 13px var(--k-mono);
+    color: var(--k-ink-3);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .upload-zone {
-    border: 2px dashed var(--thread-gold);
-    border-radius: 4px;
+    border: 1px dashed var(--k-ink);
     padding: 60px 40px;
     text-align: center;
     cursor: pointer;
-    transition: all 0.3s ease;
-    background:
-        linear-gradient(135deg, transparent 49.5%, var(--linen) 49.5%, var(--linen) 50.5%, transparent 50.5%),
-        linear-gradient(-135deg, transparent 49.5%, var(--linen) 49.5%, var(--linen) 50.5%, transparent 50.5%);
-    background-size: 20px 20px;
-    position: relative;
-    overflow: hidden;
+    background: var(--k-paper);
 }
 
-.upload-zone:hover {
-    border-color: var(--thread-red);
-    background-color: rgba(255,255,255,0.5);
-}
-
+.upload-zone:hover,
 .upload-zone.dragging {
-    border-color: var(--thread-red);
     border-style: solid;
-    transform: scale(1.01);
+    border-color: var(--k-accent);
 }
 
 .upload-icon {
     width: 80px;
     height: 80px;
     margin: 0 auto 20px;
-    opacity: 0.7;
+    opacity: 0.8;
 }
 
 .upload-text {
-    font-size: 1.3rem;
+    font: 400 26px/1.15 var(--k-serif);
+    color: var(--k-ink);
     margin-bottom: 10px;
 }
 
 .upload-hint {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--warm-gray);
+    font: 12px var(--k-mono);
+    color: var(--k-ink-3);
 }
 
 .controls {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
-    justify-content: center;
+    justify-content: flex-start;
     margin: 20px 0;
     padding: 20px;
-    background: var(--linen);
-    border-radius: 4px;
+    background: var(--k-paper);
+    border: 1px solid var(--k-rule);
 }
 
 @media (min-width: 768px) {
     .controls {
         gap: 30px;
-        margin: 40px 0;
-        padding: 30px;
+        margin: 32px 0;
+        padding: 24px;
     }
 }
 
 .control-group {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
 }
 
 .control-group label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
+    font: 12px var(--k-mono);
     text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: var(--warm-gray);
+    letter-spacing: 0.08em;
+    color: var(--k-ink-3);
 }
 
 .control-group input[type="range"] {
     width: 150px;
-    height: 8px;
-    -webkit-appearance: none;
-    appearance: none;
-    background: var(--cream);
-    border-radius: 3px;
-    outline: none;
+    min-height: 44px;
+    accent-color: var(--k-accent);
+    background: transparent;
 }
 
 @media (max-width: 767px) {
@@ -182,31 +149,9 @@ h1 {
     }
 }
 
-.control-group input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 20px;
-    height: 20px;
-    background: var(--thread-red);
-    border-radius: 50%;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-}
-
-.control-group input[type="range"]::-moz-range-thumb {
-    width: 20px;
-    height: 20px;
-    background: var(--thread-red);
-    border-radius: 50%;
-    cursor: pointer;
-    border: none;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-}
-
 .control-value {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.9rem;
-    font-weight: 500;
+    font: 500 14px var(--k-mono);
+    color: var(--k-ink);
 }
 
 .workspace {
@@ -219,38 +164,33 @@ h1 {
 @media (min-width: 900px) {
     .workspace {
         grid-template-columns: minmax(350px, 400px) minmax(550px, 1fr);
-        gap: 40px;
-        margin-top: 40px;
+        gap: 32px;
+        margin-top: 32px;
     }
 }
 
 .preview-panel, .pattern-panel {
-    background: white;
-    border-radius: 4px;
+    background: var(--k-paper);
+    border: 1px solid var(--k-rule);
     padding: 20px;
-    box-shadow:
-        0 1px 3px rgba(0,0,0,0.05),
-        0 10px 40px rgba(0,0,0,0.08);
     min-width: 0; /* Prevent overflow */
     overflow: hidden; /* Contain content */
 }
 
 .panel-header {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
+    font: 13px var(--k-mono);
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--warm-gray);
+    letter-spacing: 0.08em;
+    color: var(--k-ink-3);
     margin-bottom: 15px;
     padding-bottom: 10px;
-    border-bottom: 1px solid var(--linen);
+    border-bottom: 1px solid var(--k-ink);
 }
 
 .original-image {
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 2px;
 }
 
 .pattern-container {
@@ -258,11 +198,11 @@ h1 {
     height: 60vh;
     overflow: auto;
     background:
-        linear-gradient(90deg, var(--linen) 1px, transparent 1px),
-        linear-gradient(var(--linen) 1px, transparent 1px);
+        linear-gradient(90deg, var(--k-rule) 1px, transparent 1px),
+        linear-gradient(var(--k-rule) 1px, transparent 1px);
+    background-color: var(--k-cotton);
     background-size: 10px 10px;
     padding: 20px;
-    border-radius: 2px;
     position: relative;
 }
 
@@ -270,116 +210,82 @@ h1 {
     display: block;
     max-width: none;
     height: auto;
-    transition: transform 0.2s ease;
 }
 
 .zoom-controls {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 10px;
     margin-bottom: 15px;
     padding: 10px;
-    background: var(--linen);
-    border-radius: 4px;
+    background: var(--k-cotton);
+    border: 1px solid var(--k-rule);
 }
 
 .zoom-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     padding: 0;
-    background: var(--charcoal);
-    color: var(--cream);
-    border: none;
-    border-radius: 4px;
+    background: var(--k-ink);
+    color: var(--k-cotton);
+    border: 1px solid var(--k-ink);
     cursor: pointer;
-    transition: all 0.2s ease;
     touch-action: manipulation;
 }
 
 .zoom-btn:hover {
-    background: var(--thread-red);
-    transform: translateY(-1px);
-}
-
-.zoom-btn:active {
-    transform: translateY(0);
+    background: var(--k-ink-2);
 }
 
 .zoom-value {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.85rem;
+    font: 500 14px var(--k-mono);
     min-width: 50px;
     text-align: center;
-    color: var(--charcoal);
-    font-weight: 500;
+    color: var(--k-ink);
 }
 
 .progress-bar {
     width: 100%;
     height: 8px;
-    background: var(--linen);
-    border-radius: 4px;
+    background: var(--k-rule);
     overflow: hidden;
     margin: 20px 0;
 }
 
+/* Flat accent fill; no shimmer */
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--thread-red), var(--thread-gold));
-    transition: width 0.1s ease;
+    background: var(--k-accent);
     position: relative;
-}
-
-.progress-fill::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255,255,255,0.3) 50%,
-        transparent 100%
-    );
-    animation: shimmer 1.5s infinite;
-}
-
-@keyframes shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
 }
 
 .stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 24px;
     margin-top: 20px;
     padding-top: 20px;
-    border-top: 1px solid var(--linen);
+    border-top: 1px solid var(--k-rule);
 }
 
 .stat {
-    text-align: center;
+    text-align: left;
 }
 
 .stat-value {
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: var(--thread-blue);
+    font: 400 48px/1 var(--k-serif);
+    color: var(--k-ink);
 }
 
 .stat-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.65rem;
+    font: 12px var(--k-mono);
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--warm-gray);
+    letter-spacing: 0.08em;
+    color: var(--k-ink-3);
 }
 
 .color-palette {
@@ -388,22 +294,21 @@ h1 {
     gap: 8px;
     margin-top: 20px;
     padding-top: 20px;
-    border-top: 1px solid var(--linen);
+    border-top: 1px solid var(--k-rule);
 }
 
 .color-swatch {
     width: 30px;
     height: 30px;
-    border-radius: 2px;
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+    border: 1px solid var(--k-ink);
     position: relative;
     cursor: pointer;
-    transition: transform 0.2s ease;
 }
 
 .color-swatch:hover {
-    transform: scale(1.2);
     z-index: 1;
+    outline: 2px solid var(--k-accent);
+    outline-offset: 2px;
 }
 
 .color-swatch::after {
@@ -412,9 +317,8 @@ h1 {
     bottom: -18px;
     left: 50%;
     transform: translateX(-50%);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.6rem;
-    color: var(--warm-gray);
+    font: 11px var(--k-mono);
+    color: var(--k-ink-3);
     white-space: nowrap;
 }
 
@@ -430,17 +334,15 @@ h1 {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 15px 30px;
-    background: var(--charcoal);
-    color: var(--cream);
-    border: none;
-    border-radius: 4px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.8rem;
+    min-height: 44px;
+    padding: 0 24px;
+    background: var(--k-ink);
+    color: var(--k-cotton);
+    border: 1px solid var(--k-ink);
+    font: 500 13px var(--k-mono);
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.08em;
     cursor: pointer;
-    transition: all 0.3s ease;
     flex: 1;
     min-width: 200px;
     touch-action: manipulation;
@@ -454,59 +356,34 @@ h1 {
 }
 
 .download-btn:hover {
-    background: var(--thread-red);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(184, 84, 80, 0.3);
+    background: var(--k-ink-2);
 }
 
 .download-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    transform: none;
 }
 
+/* Secondary: outlined */
 .download-btn-secondary {
-    background: var(--thread-blue);
+    background: transparent;
+    color: var(--k-ink);
 }
 
 .download-btn-secondary:hover {
-    background: var(--thread-gold);
+    background: var(--k-ink);
+    color: var(--k-cotton);
 }
 
 .empty-state {
     text-align: center;
     padding: 60px 20px;
-    color: var(--warm-gray);
-}
-
-.thread-decoration {
-    position: fixed;
-    pointer-events: none;
-    opacity: 0.1;
-}
-
-.thread-decoration.top-left {
-    top: 20px;
-    left: 20px;
-    width: 150px;
-    height: 150px;
-    border-left: 2px solid var(--thread-red);
-    border-top: 2px solid var(--thread-red);
-}
-
-.thread-decoration.bottom-right {
-    bottom: 20px;
-    right: 20px;
-    width: 150px;
-    height: 150px;
-    border-right: 2px solid var(--thread-blue);
-    border-bottom: 2px solid var(--thread-blue);
+    color: var(--k-ink-3);
 }
 
 .converting-text {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--warm-gray);
+    font: 12px var(--k-mono);
+    color: var(--k-ink-3);
     text-align: center;
     margin-top: 10px;
 }
@@ -524,32 +401,34 @@ h1 {
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    font-size: 0.85rem;
-    color: var(--charcoal);
-    transition: color 0.2s ease;
-    padding: 8px;
-    background: white;
-    border-radius: 4px;
+    font: 14px var(--k-sans);
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--k-ink-2);
+    padding: 0 12px;
+    min-height: 44px;
+    background: var(--k-cotton);
+    border: 1px solid var(--k-rule);
     min-width: 200px;
 }
 
 .radio-group label:hover {
-    background: rgba(184, 84, 80, 0.1);
+    border-color: var(--k-ink);
 }
 
 .radio-group input[type="radio"] {
     cursor: pointer;
     width: 18px;
     height: 18px;
-    accent-color: var(--thread-red);
+    accent-color: var(--k-accent);
 }
 
 /* Checkbox styles */
 .control-group input[type="checkbox"] {
     cursor: pointer;
-    width: 16px;
-    height: 16px;
-    accent-color: var(--thread-red);
+    width: 18px;
+    height: 18px;
+    accent-color: var(--k-accent);
     margin-right: 8px;
 }
 
@@ -557,14 +436,17 @@ h1 {
     display: flex;
     align-items: center;
     cursor: pointer;
-    font-size: 0.85rem;
-    color: var(--charcoal);
+    min-height: 44px;
+    font: 14px var(--k-sans);
+    text-transform: none;
+    letter-spacing: normal;
+    color: var(--k-ink-2);
 }
 
 /* Helper text */
 .help-text {
-    font-size: 0.7rem;
-    color: var(--warm-gray);
+    font-size: 13px;
+    color: var(--k-ink-3);
     font-style: italic;
     margin-top: 5px;
     line-height: 1.4;
@@ -577,22 +459,42 @@ h1 {
     display: inline-block;
     width: 24px;
     height: 24px;
-    border: 2px solid var(--warm-gray);
-    border-radius: 3px;
+    border: 1px solid var(--k-ink);
     margin-left: 10px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     vertical-align: middle;
 }
 
 /* Method hint */
 .method-hint {
-    background: rgba(74, 107, 138, 0.1);
-    padding: 10px;
-    border-radius: 4px;
+    background: var(--k-cotton);
+    border-left: 3px double var(--k-ink);
+    padding: 10px 12px;
     margin-top: 10px;
-    font-size: 0.75rem;
+    font-size: 13px;
     line-height: 1.5;
-    color: var(--charcoal);
+    color: var(--k-ink-2);
+}
+
+button:focus-visible,
+input:focus-visible,
+.upload-zone:focus-visible {
+    outline: 2px solid var(--k-accent);
+    outline-offset: 3px;
+}
+
+/* Cloth has no border radius: neutralise inline border-radius set by components */
+[style*="border-radius"] {
+    border-radius: 0 !important;
+}
+
+/* Footer */
+.page-footer {
+    margin-top: var(--k-section);
+}
+
+.page-footer .k-wrap {
+    padding-top: 40px;
+    padding-bottom: 32px;
 }
 
 /* Responsive: single column on smaller screens */

@@ -1,0 +1,96 @@
+/* kalamkari.css — Kesava's Kalamkari design language (v1, 2026-12-07)
+   Spec: DESIGN.md. Fonts: load the Google Fonts <link> from DESIGN.md §3.
+   Ornament images bake in the default madder accent; to recolor, see DESIGN.md §5. */
+
+:root {
+  /* ground & ink */
+  --k-cotton:   #EDE3CC;  /* page ground: unbleached cotton */
+  --k-paper:    #F5EEDC;  /* raised surfaces: cards, cartouches */
+  --k-ink:      #241A14;  /* text, rules, outlines */
+  --k-ink-2:    #4A3B2E;  /* body copy */
+  --k-ink-3:    #6B5A48;  /* captions, meta (5.2:1 on cotton) */
+  --k-rule:     #CDBF9F;  /* hairlines inside a section */
+  /* dyes */
+  --k-madder:   #9E2B1E;  /* default accent */
+  --k-indigo:   #2B3A67;
+  --k-leaf:     #3E6B48;
+  --k-ochre:    #C08A2B;  /* ornament only — 2.4:1, never text */
+  --k-night:    #1E2A4A;  /* footer ground */
+  --k-night-ink:#0F1730;
+  --k-accent:   var(--k-madder);
+
+  /* type */
+  --k-serif: 'Newsreader', Georgia, serif;
+  --k-sans:  'IBM Plex Sans', system-ui, sans-serif;
+  --k-mono:  'IBM Plex Mono', ui-monospace, monospace;
+  --k-telugu:'Noto Serif Telugu', serif;
+
+  /* layout */
+  --k-max: 1200px;
+  --k-gutter: 32px;
+  --k-section: 72px;
+}
+
+html { background: var(--k-cotton); }
+body {
+  margin: 0; background: var(--k-cotton); color: var(--k-ink);
+  font: 16px/1.55 var(--k-sans);
+}
+a { color: var(--k-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--k-accent); }
+:focus-visible { outline: 2px solid var(--k-accent); outline-offset: 3px; }
+
+.k-wrap { max-width: var(--k-max); margin: 0 auto; padding: 0 var(--k-gutter); }
+.k-serif { font-family: var(--k-serif); }
+.k-mono  { font-family: var(--k-mono); }
+.k-te    { font-family: var(--k-telugu); }
+
+/* type scale */
+.k-display { font: 400 clamp(44px, 6vw, 76px)/1.02 var(--k-serif); letter-spacing: -.02em; margin: 0; }
+.k-display em { color: var(--k-accent); }
+.k-h2  { font: 400 44px/1.05 var(--k-serif); margin: 8px 0 16px; }
+.k-h3  { font: 400 26px/1.15 var(--k-serif); margin: 14px 0 10px; }
+.k-lede{ font-size: 19px; color: var(--k-ink-2); max-width: 600px; }
+.k-eyebrow { font: 13px var(--k-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--k-ink-3); }
+.k-num { font: 13px var(--k-mono); color: var(--k-accent); }
+.k-meta{ font: 12px var(--k-mono); color: var(--k-ink-3); }
+
+/* components */
+.k-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 28px 0; border-bottom: 1px solid var(--k-ink); }
+.k-nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px; }
+.k-nav a { text-decoration: none; padding: 10px 0; }
+.k-card { background: var(--k-paper); border: 1px solid var(--k-rule); padding: 24px; }
+.k-row  { display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--k-rule); }
+.k-list { border-top: 1px solid var(--k-ink); }
+.k-tag  { font: 12px var(--k-mono); border: 1px solid var(--k-ink); padding: 6px 10px; }
+.k-btn  { font: 500 14px var(--k-sans); min-height: 44px; padding: 0 18px; cursor: pointer;
+  border: 1px solid var(--k-ink); background: transparent; color: var(--k-ink); }
+.k-btn[aria-pressed="true"] { background: var(--k-ink); color: var(--k-cotton); }
+.k-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid var(--k-ink); }
+.k-stats > * { padding: 24px; }
+.k-stats > * + * { border-left: 1px solid var(--k-rule); }
+.k-stat { font: 400 48px/1 var(--k-serif); }
+.k-book { border-top: 6px solid var(--k-ink); padding-top: 18px; text-decoration: none; display: block; }
+.k-book:nth-child(even) { border-top-color: var(--k-accent); }
+.k-footer { background: var(--k-night); color: var(--k-cotton); position: relative; overflow: hidden; }
+.k-footer a { color: var(--k-cotton); }
+
+/* ornaments — always decorative: aria-hidden="true", no text inside */
+.k-band { height: 30px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2230%22%3E%3Crect width=%2228%22 height=%2230%22 fill=%22%23241A14%22/%3E%3Cpath d=%22M0 3H28M0 27H28%22 stroke=%22%23C08A2B%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M14 23C8 18 9 11 14 7C19 11 20 18 14 23Z%22 fill=%22%239E2B1E%22 stroke=%22%23C08A2B%22 stroke-width=%22.9%22/%3E%3Cpath d=%22M14 23V12%22 stroke=%22%23C08A2B%22 stroke-width=%22.7%22/%3E%3Ccircle cy=%2215%22 r=%221.6%22 fill=%22%23C08A2B%22/%3E%3C/svg%3E") repeat-x; }
+.k-divider { height: 52px; margin: 8px 0; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2252%22%3E%3Cpath d=%22M0 1H48M0 51H48%22 stroke=%22%23241A14%22 stroke-width=%221.2%22/%3E%3Cg transform=%22translate%280 2%29%22%3E%3Cpath d=%22M0 24C12 24 12 6 24 6S36 24 48 24M0 24C12 24 12 42 24 42S36 24 48 24%22 fill=%22none%22 stroke=%22%23241A14%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M24 24C20 20 20 15 24 12C28 15 28 20 24 24ZM24 24C19 26 15 24 14 21C18 20 22 21 24 24ZM24 24C29 26 33 24 34 21C30 20 26 21 24 24Z%22 fill=%22%239E2B1E%22 stroke=%22%23241A14%22 stroke-width=%22.7%22/%3E%3Cpath d=%22M24 24C21 29 22 33 24 36C26 33 27 29 24 24Z%22 fill=%22%232B3A67%22 stroke=%22%23241A14%22 stroke-width=%22.7%22/%3E%3Ccircle cy=%2224%22 r=%223.2%22 fill=%22%23C08A2B%22 stroke=%22%23241A14%22 stroke-width=%22.7%22/%3E%3Ccircle cx=%2248%22 cy=%2224%22 r=%223.2%22 fill=%22%23C08A2B%22 stroke=%22%23241A14%22 stroke-width=%22.7%22/%3E%3C/g%3E%3C/svg%3E") repeat-x; }
+.k-tessellation { background: var(--k-paper) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2280%22%3E%3Cpath d=%22M30 0C30 20 60 20 60 40S30 60 30 80M30 0C30 20 0 20 0 40S30 60 30 80%22 fill=%22none%22 stroke=%22%23241A14%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M30 9C30 24 51 24 51 40S30 56 30 71M30 9C30 24 9 24 9 40S30 56 30 71%22 fill=%22none%22 stroke=%22%23C08A2B%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-dasharray=%220 4%22/%3E%3Cpath d=%22M30 46C24 50 20 50 16 48C20 44 26 44 30 46ZM30 46C36 50 40 50 44 48C40 44 34 44 30 46Z%22 fill=%22%232B3A67%22 stroke=%22%23241A14%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M30 46C22 44 18 38 19 33C25 33 29 39 30 46ZM30 46C38 44 42 38 41 33C35 33 31 39 30 46Z%22 fill=%22%239E2B1E%22 stroke=%22%23241A14%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M30 46C25 38 26 30 30 26C34 30 35 38 30 46Z%22 fill=%22%239E2B1E%22 stroke=%22%23241A14%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2230%22 cy=%2246%22 r=%222%22 fill=%22%23C08A2B%22 stroke=%22%23241A14%22 stroke-width=%22.6%22/%3E%3Cg fill=%22%23C08A2B%22 stroke=%22%23241A14%22 stroke-width=%22.8%22%3E%3Ccircle r=%225%22/%3E%3Ccircle cx=%2260%22 r=%225%22/%3E%3Ccircle cy=%2280%22 r=%225%22/%3E%3Ccircle cx=%2260%22 cy=%2280%22 r=%225%22/%3E%3C/g%3E%3Cg fill=%22%23241A14%22%3E%3Ccircle r=%221.4%22/%3E%3Ccircle cx=%2260%22 r=%221.4%22/%3E%3Ccircle cy=%2280%22 r=%221.4%22/%3E%3Ccircle cx=%2260%22 cy=%2280%22 r=%221.4%22/%3E%3C/g%3E%3C/svg%3E") repeat; }
+.k-tessellation--night { background: var(--k-night) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2280%22%3E%3Cpath d=%22M30 0C30 20 60 20 60 40S30 60 30 80M30 0C30 20 0 20 0 40S30 60 30 80%22 fill=%22none%22 stroke=%22%230F1730%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M30 9C30 24 51 24 51 40S30 56 30 71M30 9C30 24 9 24 9 40S30 56 30 71%22 fill=%22none%22 stroke=%22%23C08A2B%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-dasharray=%220 4%22/%3E%3Cpath d=%22M30 46C24 50 20 50 16 48C20 44 26 44 30 46ZM30 46C36 50 40 50 44 48C40 44 34 44 30 46Z%22 fill=%22%232B3A67%22 stroke=%22%230F1730%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M30 46C22 44 18 38 19 33C25 33 29 39 30 46ZM30 46C38 44 42 38 41 33C35 33 31 39 30 46Z%22 fill=%22%239E2B1E%22 stroke=%22%230F1730%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M30 46C25 38 26 30 30 26C34 30 35 38 30 46Z%22 fill=%22%239E2B1E%22 stroke=%22%230F1730%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2230%22 cy=%2246%22 r=%222%22 fill=%22%23C08A2B%22 stroke=%22%230F1730%22 stroke-width=%22.6%22/%3E%3Cg fill=%22%23C08A2B%22 stroke=%22%230F1730%22 stroke-width=%22.8%22%3E%3Ccircle r=%225%22/%3E%3Ccircle cx=%2260%22 r=%225%22/%3E%3Ccircle cy=%2280%22 r=%225%22/%3E%3Ccircle cx=%2260%22 cy=%2280%22 r=%225%22/%3E%3C/g%3E%3Cg fill=%22%230F1730%22%3E%3Ccircle r=%221.4%22/%3E%3Ccircle cx=%2260%22 r=%221.4%22/%3E%3Ccircle cy=%2280%22 r=%221.4%22/%3E%3Ccircle cx=%2260%22 cy=%2280%22 r=%221.4%22/%3E%3C/g%3E%3C/svg%3E") repeat; }
+.k-lotus { display: inline-block; width: 16px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2214%22 viewBox=%220 0 16 14%22%3E%3Cpath d=%22M8 13C5 9 5 5 8 2C11 5 11 9 8 13ZM8 13C4 12 1 9 1 7C4 7 7 9 8 13ZM8 13C12 12 15 9 15 7C12 7 9 9 8 13Z%22 fill=%22%239E2B1E%22 stroke=%22%23241A14%22 stroke-width=%22.7%22/%3E%3C/svg%3E") no-repeat; }
+
+/* the tessellated panel + cartouche (hero card) */
+.k-panel { border: 1px solid var(--k-ink); padding: 40px 28px; }
+.k-cartouche { background: var(--k-paper); border: 3px double var(--k-ink); padding: 24px 24px 20px; }
+
+/* footer: tessellation fading in from the right */
+.k-footer::before { content: ""; position: absolute; inset: 0 0 0 auto; width: 560px; max-width: 70%;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2280%22%3E%3Cpath d=%22M30 0C30 20 60 20 60 40S30 60 30 80M30 0C30 20 0 20 0 40S30 60 30 80%22 fill=%22none%22 stroke=%22%230F1730%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M30 9C30 24 51 24 51 40S30 56 30 71M30 9C30 24 9 24 9 40S30 56 30 71%22 fill=%22none%22 stroke=%22%23C08A2B%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-dasharray=%220 4%22/%3E%3Cpath d=%22M30 46C24 50 20 50 16 48C20 44 26 44 30 46ZM30 46C36 50 40 50 44 48C40 44 34 44 30 46Z%22 fill=%22%232B3A67%22 stroke=%22%230F1730%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M30 46C22 44 18 38 19 33C25 33 29 39 30 46ZM30 46C38 44 42 38 41 33C35 33 31 39 30 46Z%22 fill=%22%239E2B1E%22 stroke=%22%230F1730%22 stroke-width=%22.8%22/%3E%3Cpath d=%22M30 46C25 38 26 30 30 26C34 30 35 38 30 46Z%22 fill=%22%239E2B1E%22 stroke=%22%230F1730%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2230%22 cy=%2246%22 r=%222%22 fill=%22%23C08A2B%22 stroke=%22%230F1730%22 stroke-width=%22.6%22/%3E%3Cg fill=%22%23C08A2B%22 stroke=%22%230F1730%22 stroke-width=%22.8%22%3E%3Ccircle r=%225%22/%3E%3Ccircle cx=%2260%22 r=%225%22/%3E%3Ccircle cy=%2280%22 r=%225%22/%3E%3Ccircle cx=%2260%22 cy=%2280%22 r=%225%22/%3E%3C/g%3E%3Cg fill=%22%230F1730%22%3E%3Ccircle r=%221.4%22/%3E%3Ccircle cx=%2260%22 r=%221.4%22/%3E%3Ccircle cy=%2280%22 r=%221.4%22/%3E%3Ccircle cx=%2260%22 cy=%2280%22 r=%221.4%22/%3E%3C/g%3E%3C/svg%3E") repeat; opacity: .8;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); mask-image: linear-gradient(to right, transparent, #000 45%); }
+.k-footer > * { position: relative; }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
